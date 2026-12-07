@@ -9,6 +9,14 @@ To get notified of new versions, watch this repository and choose
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.1] - 2026-12-07
+
+### Security
+- The deploy job now uses Wrangler 4.171.1, which brings in ws 8.23.1. It
+  fixes a memory-exhaustion denial-of-service bug (GHSA-37g9-w4hg-h9qr). The
+  affected code is part of Wrangler's local development server, which the
+  deploy job never starts; nothing on the site itself used it.
+
 ## [1.5.0] - 2026-10-26
 
 ### Added
@@ -122,6 +130,7 @@ First edition.
 - DNSSEC, HTTPS everywhere, and a null mail setup so the domain can't be used
   to send spoofed email.
 
+[1.5.1]: https://github.com/rk-secops/zero-day-ledger/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/rk-secops/zero-day-ledger/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/rk-secops/zero-day-ledger/compare/v1.3.3...v1.4.0
 [1.3.3]: https://github.com/rk-secops/zero-day-ledger/compare/v1.3.2...v1.3.3
